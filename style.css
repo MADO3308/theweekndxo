@@ -9,7 +9,7 @@
 }
 @font-face {
     font-family: Symbols;
-    src: url("assets/icon.ttf");
+    src: url("assets/icons.ttf");
 }
 :root {
     --yellow: #ffdf37;
@@ -123,7 +123,7 @@ h1 span{
     display: block;
     font-size: 0.62em;
     line-height: 0.95;
-    letter-spacing: 0.085em;
+    letter-spacing: -0.085em;
     margin-bottom: 0.07em;
     font-style: italic;
 }
@@ -134,6 +134,7 @@ h1 span{
     width: fit-content;
     font-size: 20px;
     font-weight: 600;
+    margin-top: 40px;
 }
 .explore .icon{
     display: grid;
@@ -144,6 +145,9 @@ h1 span{
     color: var(--white);
     border-radius: 50%;
     transition: transform 0.3s;
+}
+.explore:hover .icon {
+    transform: translateY(6px);
 }
 @media (max-width:850px) {
     header{
@@ -202,4 +206,72 @@ h1 span{
         background: var(--white);
         color:var(--black) ;
     }
+}
+.hero{
+    position: relative;
+}
+.featured {
+    bottom:7%;
+    right: 5%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: var(--white);
+    position: absolute;
+}
+.featured-album {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.featured-album h3{
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    max-width: 200px;
+}
+.vinyl {
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    margin-right: 35px;
+}
+.vinyl img{
+    width: 85px;
+    height: 85px;
+    display: block;
+    object-fit: cover;
+    box-shadow: 0 6px 20px #0007;
+}
+.vinyl::before{
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle,#111 3%,#bc2525 4% 30%,transparent 31%), repeating-radial-gradient(circle, #0006 0 1px, transparent 1px 3px),conic-gradient(#080808,#555,#111,#333,#090909); transform: translateX(42%); transition: transform 0.4s ease;
+}
+.featured-album:hover .vinyl::before{
+    transform: translateX(58%) rotate(45deg);
+}
+.featured-controls{
+    display: flex;
+    gap: 10px;
+}
+.featured-controls button{
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border:1px solid #ffffff90;
+    transition: 0.3s;
+}
+.featured-controls button:hover {
+    background: var(--white);
+    color: var(--black);
+}
+.featured-controls .icon{
+    font-size: 22px;
 }

@@ -14,3 +14,55 @@ nav.querySelectorAll("a").forEach(link => {
         }
     });
 });
+const albums = [
+    {
+        title: "Kiss Land",
+        year:2013,
+        cover: "assets/0.webp"
+    },
+    {
+        title: "Beauty Behind the Madness",
+        year:2015,
+        cover: "assets/1.webp"
+    },
+    {
+        title: "Starboy",
+        year: 2016,
+        cover: "assets/2.webp"
+    },
+    {
+        title: "After Hours",
+        year: 2020,
+        cover: "assets/3.webp"
+    },
+    {
+        title: "Dawn FM",
+        year: 2022,
+        cover: "assets/4.webp"
+    },
+    {
+        title: "Hurry Up Tomorrow",
+        year: 2025,
+        cover: "assets/5.webp"
+    }
+];
+const albumsGird = document.querySelector(".albums-grid");
+function displayAlbums() {
+    albumsGird.innerHTML = albums.map(album => `
+            <article class="album-card">
+                <div class="album-cover">
+                    <img
+                        src="${album.cover}"
+                        alt="${album.title}"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="album-info">
+                    <h3>${album.title}</h3>
+                    <span>${album.year}</span>
+                </div>
+            </article>
+
+        `).join("");
+}
+displayAlbums();
