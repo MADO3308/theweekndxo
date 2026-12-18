@@ -275,3 +275,191 @@ h1 span{
 .featured-controls .icon{
     font-size: 22px;
 }
+.about {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    gap: 7vw;
+    padding: 9vw 7%;
+    background: var(--white);
+    color: var(--black);
+}
+.artist-image{
+    overflow: hidden;
+}
+.artist-image img{
+    width: 100%;
+    height: 80vh;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+
+}
+.artist-info h2{
+    font-family: Anton, sans-serif;
+    font-size: 9vw;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    margin-bottom: 35px;
+}
+.artist-info h2 span{
+    display: block;
+    color: #864216;
+}
+.artist-info p{
+    max-width: 520px;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    color: #35312d;
+}
+.artist-link{
+    align-items: center;
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 17px;
+    font-weight: 600;
+}
+.artist-link .icon {
+    transition: transform 0.3s;
+}
+.artist-link:hover .icon{
+    transform: translate(4px, -4px);
+}
+.discography {
+    color: var(--white);
+    background: #100f0f;
+    padding: 10vw 7%;
+
+}
+.discography h2{
+    font-family: Anton, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    margin-bottom: 60px;
+    font-size: 8vw;
+}
+.albums-grid {
+    display: grid;
+    gap: 50px 3vw;
+    grid-template-columns: repeat(3, 1fr);
+}
+.album-card {
+    min-width: 0;
+}
+.album-cover {
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+.album-cover img{
+    width: 100%;
+    height: 100%;
+    display:block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.album-card:hover img{
+    transform: scale(1.06);
+}
+.album-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 18px;
+}
+.album-info h3 {
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 35px);
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+.album-info span{
+    color: #aaa;
+    font-size: 16px;
+    padding-top: 4px;
+}
+@media (max-width: 1000px) {
+    .albums-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .featured{
+        bottom: 5%;
+    }
+
+}
+@media (max-width: 850px) {
+    .hero {
+        min-height: max(100svh, 680px);
+        padding-bottom: 160px;
+    }
+    .featured {
+        right: 6%;
+        left: 6%;
+        bottom:35px;
+        justify-content: space-between;
+        gap:10px;
+    }
+    .featured-album {
+        gap: 12px;
+        min-width: 0;
+    }
+    .featured-album h3 {
+        font-size: 18px;
+    }
+    .vinyl{
+        margin-right: 23px;
+    }
+    .vinyl img{
+        width: 60px;
+        height: 60px;
+    }
+    .featured-controls{
+        gap: 7px;
+        flex-shrink: 0;
+    }
+    .featured-controls button {
+        width: 38px;
+        height: 38px;
+    }
+    .about{
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 80px 6%;
+    }
+    .artist-image img{
+        height: 55vh;
+    }
+    .artist-info h2{
+        font-size: 15vw;
+        margin-bottom: 25px;
+    }
+    .artist-info h2 span {
+        display: inline;
+    }
+    .artist-info p {
+        font-size: 17px;
+    }
+    .discography{
+        padding: 80px 6%;
+    }
+    .discography h2{
+        font-size: 12vw;
+        margin-bottom: 35px;
+    }
+    .albums-grid{
+        gap: 35px 4vw;
+    }
+    .album-info{
+        gap: 5px;
+        flex-direction: column-reverse;
+        margin-top: 10px;
+    }
+    .album-info span{
+        font-size: 15px;
+    }
+}

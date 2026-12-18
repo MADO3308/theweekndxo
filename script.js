@@ -66,3 +66,29 @@ function displayAlbums() {
         `).join("");
 }
 displayAlbums();
+const featureImage = document.querySelector(".vinyl img");
+const featureTitle = document.querySelector(".featured-album h3");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+let currentAlbum = 3;
+function updateFeaturedAlbum() {
+    const album = albums[currentAlbum];
+    featureImage.src = album.cover;
+    featureImage.alt = album.title;
+    featureTitle.textContent = album.title;
+}
+nextBtn.addEventListener("click", () => {
+    currentAlbum++;
+    if (currentAlbum >=albums.length) {
+        currentAlbum = 0;
+    }
+    updateFeaturedAlbum();
+});
+prevBtn.addEventListener("click", () => {
+    currentAlbum--;
+    if (currentAlbum < 0) {
+        currentAlbum = albums.length -1;
+    }
+    updateFeaturedAlbum();
+});
+updateFeaturedAlbum();
