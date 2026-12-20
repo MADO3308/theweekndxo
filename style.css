@@ -538,3 +538,33 @@ h1 span{
     font-size: 15px;
     color: #bbb;
 }
+@media (max-width: 850px) {
+    .album-details {
+        padding: 60px 6%;
+    }
+    .album-layout {
+        gap: 30px;
+        grid-template-columns: 1fr;
+    }
+    .album-details h2{
+        font-size: 12vw;
+    }
+    .album-nav {
+        margin-bottom: 30px;
+    }
+    #album-story {
+        font-size: 17px;
+    }
+    #album-meta {
+        font-size: 15px;
+    }
+    .album-details h3 {
+        margin-top: 55px;
+    }
+    #tracklist {
+        columns: 1;
+    }
+    #tracklist li{
+        font-size: 16px;
+    }
+}
