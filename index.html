@@ -87,5 +87,45 @@
         </section>
 
     </main>
+    <div class="player">
+        <div class="song-info">
+            <img src="assets/3.webp" alt="After Hours">
+            <div class="song-name">
+                <h4>Blinding Lights</h4>
+                <p>After Hours</p>
+    
+            </div>
+        </div>
+        <div class="player-center">
+            <div class="player-controls">
+                <button id="prev-track">
+                    <span class="icon">skip_previous</span>
+                </button>
+                <button id="play-btn">
+                    <span class="icon">play_arrow</span>
+                </button>
+                <button id="next-track">
+                    <span class="icon">skip_next</span>
+                </button>
+            </div>
+            <div class="progress">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="30" value="0">
+                <span id="duration">0:30</span>
+            </div>
+        </div>
+        <div class="player-right">
+            <div class="radio">
+                <span class="icon">equalizer</span>
+                <span>Radio</span>
+            </div>
+            <button id="volume-btn">
+                <span class="icon">volume_up</span>
+            </button>
+            <button id="minimize-btn">
+                <span class="icon">expand_more</span>
+            </button>
+        </div>
+    </div>
 </body>
 </html>
