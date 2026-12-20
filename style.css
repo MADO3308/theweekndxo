@@ -350,6 +350,7 @@ h1 span{
 }
 .album-card {
     min-width: 0;
+    display: block;
 }
 .album-cover {
     overflow: hidden;
@@ -462,4 +463,78 @@ h1 span{
     .album-info span{
         font-size: 15px;
     }
+}
+.album-details {
+    padding: 6vw 7% 9vw;
+    color: var(--white);
+    background: linear-gradient(var(--album-color),#100f0f 85%);
+}
+.album-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5vw;
+}
+.album-nav button, #open-album {
+    align-items: center;
+    display: inline-flex;
+    gap:8px;
+    min-height: 44px;
+    font-family: DM, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.album-nav button:hover, #open-album:hover {
+    color: var(--yellow);
+}
+.album-layout{
+    display:grid;
+    gap: 6vw;
+    align-items: center;
+    grid-template-columns: 1fr 1.15fr;
+}
+#album-art {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 1;
+    box-shadow: 0 20px 50px #0005;
+}
+.album-details h2,
+.album-details h3 {
+    font-size: 6vw;
+    font-weight: 400;
+    font-family: Anton, sans-serif;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+#album-meta {
+    color:#ddd;
+    font-size: 16px;
+    margin: 20px 0;
+}
+#album-story {
+    font-size: 18px;
+    max-width: 52ch;
+    margin-bottom: 18px;
+    line-height: 1.65;
+}
+.album-details h3{
+    margin: 7vw 0 24px;
+    font-size: clamp(38px, 4vw, 64px);
+}
+#tracklist {
+    list-style: decimal-leading-zero inside;
+    column-gap: 5vw;
+    columns: 2;
+}
+#tracklist li {
+    padding: 16px 0;
+    break-inside: avoid;
+    font-size: 17px;
+    font-weight: 500;
+    border-bottom: 1px solid #ffffff30;
+}
+#tracklist li::marker{
+    font-size: 15px;
+    color: #bbb;
 }

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THEWEEKND</title>
     <link rel="stylesheet" href="style.css">
+    <script src="albums.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -29,7 +30,7 @@
                 
             </div>
             <div class="featured">
-                <a href="#albums" class="featured-album">
+                <a href="#stories" class="featured-album">
                     <div class="vinyl">
                         <img src="assets/3.webp" alt="Afterhours">
                     </div>
@@ -61,6 +62,30 @@
             <h2>Discography</h2>
             <div class="albums-grid"></div>
         </section>
+        <section class="album-details" id="stories">
+            <div class="album-nav">
+                <button id="prev-album">
+                    <span class="icon">arrow_back</span>Previous
+
+            </button>
+            <button id="next-album">Next<span class="icon">arrow_forward</span></button>
+            
+            </div>
+            <div class="album-layout">
+                <img id="album-art" alt="">
+                <div class="album-content">
+                    <h2 id="album-title"></h2>
+                    <p id="album-meta"></p>
+                    <p id="album-story"></p>
+                    <a id="open-album" target="_blank" rel="noopener">
+                        Apple Music<span class="icon">arrow_outward</span>
+                    </a>
+                </div>
+            </div>
+            <h3>Tracklist</h3>
+            <ol id="tracklist"></ol>
+        </section>
+
     </main>
 </body>
 </html>

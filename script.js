@@ -14,46 +14,16 @@ nav.querySelectorAll("a").forEach(link => {
         }
     });
 });
-const albums = [
-    {
-        title: "Kiss Land",
-        year:2013,
-        cover: "assets/0.webp"
-    },
-    {
-        title: "Beauty Behind the Madness",
-        year:2015,
-        cover: "assets/1.webp"
-    },
-    {
-        title: "Starboy",
-        year: 2016,
-        cover: "assets/2.webp"
-    },
-    {
-        title: "After Hours",
-        year: 2020,
-        cover: "assets/3.webp"
-    },
-    {
-        title: "Dawn FM",
-        year: 2022,
-        cover: "assets/4.webp"
-    },
-    {
-        title: "Hurry Up Tomorrow",
-        year: 2025,
-        cover: "assets/5.webp"
-    }
-];
-const albumsGird = document.querySelector(".albums-grid");
-function displayAlbums() {
-    albumsGird.innerHTML = albums.map(album => `
-            <article class="album-card">
+
+
+const albumGrid = document.querySelector(".albums-grid");
+    function displayAlbums() {
+        albumGrid.innerHTML = albums.map(album => `
+            <a href="#stories" class="album-card">
                 <div class="album-cover">
                     <img
                         src="${album.cover}"
-                        alt="${album.title}"
+                        alt=""
                         loading="lazy"
                     >
                 </div>
@@ -61,11 +31,12 @@ function displayAlbums() {
                     <h3>${album.title}</h3>
                     <span>${album.year}</span>
                 </div>
-            </article>
+            </a>
+            `).join("");
+    }
+    displayAlbums();
 
-        `).join("");
-}
-displayAlbums();
+
 const featureImage = document.querySelector(".vinyl img");
 const featureTitle = document.querySelector(".featured-album h3");
 const prevBtn = document.getElementById("prev");
@@ -92,3 +63,40 @@ prevBtn.addEventListener("click", () => {
     updateFeaturedAlbum();
 });
 updateFeaturedAlbum();
+const details = document.getElementById("stories");
+const tracklist = document.getElementById("tracklist");
+let selectedAlbum = currentAlbum;
+function showAlbum(index) {
+    selectedAlbum = (index + albums.length) % albums.length;
+    const album = albums[selectedAlbum];
+    details.style.setProperty("--album-color", album.color);
+    document.getElementById("album-art").src = album.cover;
+    document.getElementById("album-title").textContent = album.title;
+    document.getElementById("album-story").textContent = album.story;
+    document.getElementById("open-album").href = album.apple;
+    document.getElementById("album-meta").textContent = 
+        `${album.release} . ${album.tracks.length} tracks . ${album.runtime}`;
+    tracklist.replaceChildren();
+    album.tracks.forEach(track => {
+        const item = document.createElement("li");
+        item.textContent = track;
+        tracklist.append(item);
+        
+    });
+}
+document.querySelectorAll(".album-card").forEach((card, index) => {
+    card.addEventListener("click", () => {
+        showAlbum(index);
+    });
+});
+document.querySelector(".featured-album").addEventListener("click", () => {
+    showAlbum(currentAlbum);
+});
+document.getElementById("next-album").addEventListener("click", () => {
+    showAlbum(selectedAlbum + 1);
+
+});
+document.getElementById("prev-album").addEventListener("click", () => {
+    showAlbum(selectedAlbum - 1);
+});
+showAlbum(selectedAlbum);
